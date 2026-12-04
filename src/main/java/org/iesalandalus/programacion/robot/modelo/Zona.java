@@ -12,13 +12,15 @@ public record Zona(int ancho, int alto) {
     // =========== CONSTRCUTORES ==============
 
     public Zona {
-
-        validarAlto(alto);
         validarAncho(ancho);
+        validarAlto(alto);
+
     } //CONSTRUCTOR CANONICO
 
     public Zona() {
-        this(ALTO_MINIMO, ANCHO_MINIMO);
+        this(ANCHO_MINIMO, ALTO_MINIMO);
+        //this(1, 1)
+
 
     } //CONSTRUCTOR POR DEFECTO
 
@@ -29,7 +31,8 @@ public record Zona(int ancho, int alto) {
         Objects.requireNonNull(alto,  "ERROR: NO PUEDES TENER UNA ZONA CON ALTURA NULA!");
 
         if (alto < ALTO_MINIMO || alto > ALTO_MAXIMO) {
-            throw new IllegalArgumentException("ERROR: LA ALTURA DE LA ZONA ASIGNADA NO ESTA DENTRO DE LOS PARAMETROS PERMITIDOS!");
+            throw new IllegalArgumentException("Alto no válido.");
+
         }
     }
 
@@ -38,7 +41,7 @@ public record Zona(int ancho, int alto) {
         Objects.requireNonNull(ancho,  "ERROR: NO PUEDES TENER UNA ZONA CON ANCHURA NULA!");
 
         if (ancho < ANCHO_MINIMO || ancho > ANCHO_MAXIMO) {
-            throw new IllegalArgumentException("ERROR: LA ANCHURA DE LA ZONA ASIGNADA NO ESTA DENTRO DE LOS PARAMETROS PERMITIDOS!");
+            throw new IllegalArgumentException("Ancho no válido.");
         }
     }
 
@@ -46,6 +49,53 @@ public record Zona(int ancho, int alto) {
     // =========== METODOS VARIADOS ====================
 
 
-//     <-- TE QUEDATSES AQUI
+    public Coordenada getCentro() {
+//        Coordenada centro = new Coordenada(this.ancho / 2, this.alto/ 2);
+
+        return new Coordenada(this.ancho / 2, this.alto/ 2);
+    }
+
+    public boolean pertenece(Coordenada coordenada) {
+
+        Objects.requireNonNull(coordenada, "La coordenada no puede ser nula.");
+
+        boolean siPertenece;
+
+        if (perteneceX(coordenada.x()) && perteneceY(coordenada.y())) {
+            siPertenece = true;
+        } else {
+            siPertenece = false;
+        }
+
+
+        return siPertenece;
+
+    }
+
+
+    private boolean perteneceX(int x) {
+        boolean siPerteneceX;
+
+        if (x >= 0 && x < ancho) {
+            siPerteneceX = true;
+            } else {
+            siPerteneceX = false;
+        }
+
+        return siPerteneceX;
+    }
+
+
+    private boolean perteneceY(int y) {
+        boolean siPerteneceY;
+
+        if (y >= 0 && y < alto) {
+            siPerteneceY = true;
+        } else {
+            siPerteneceY = false;
+        }
+
+        return siPerteneceY;
+    }
 
 }
