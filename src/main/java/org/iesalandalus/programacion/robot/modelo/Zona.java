@@ -19,7 +19,7 @@ public record Zona(int ancho, int alto) {
 
     public Zona() {
         this(ANCHO_MINIMO, ALTO_MINIMO);
-        //this(1, 1)
+
 
 
     } //CONSTRUCTOR POR DEFECTO
