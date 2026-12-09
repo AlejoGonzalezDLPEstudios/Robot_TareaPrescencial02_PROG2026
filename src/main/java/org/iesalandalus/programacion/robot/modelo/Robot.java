@@ -46,7 +46,7 @@ public class Robot {
     }
 
     private void setOrientacion(Orientacion orientacion) {
-        Objects.requireNonNull(orientacion, "ERROR: NO PUEDES TENER UNA ORIENTACION NULA!")
+        Objects.requireNonNull(orientacion, "ERROR: NO PUEDES TENER UNA ORIENTACION NULA!");
         this.orientacion = orientacion;
 
     }
@@ -137,5 +137,17 @@ public class Robot {
     @Override
     public String toString() {
         return "Direccion actual a la que el robot se dirige: " +  orientacion + ", Coordenadas actuales del robot: (X: " + coordenada.x() + ", Y: " + coordenada.y() + "), Parametos actuales de la zona en la que se encuentra: " + zona;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Robot robot = (Robot) o;
+        return orientacion == robot.orientacion && Objects.equals(coordenada, robot.coordenada) && Objects.equals(zona, robot.zona);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(orientacion, coordenada, zona);
     }
 }
