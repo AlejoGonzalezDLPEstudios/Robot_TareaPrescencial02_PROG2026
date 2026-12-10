@@ -85,31 +85,69 @@ public class Robot {
 
 //    ============== METODOS VARIOS ============
 
-    public void avanzar() {
+
+
+    public void avanzar() throws RobotExcepcion {
 
         int avanzarX = getCoordenada().x();
         int avanzarY = getCoordenada().y();
 
         if (orientacion == Orientacion.NORTE && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX, avanzarY++));
+
+            avanzarY++;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX, avanzarY++));
         } else if (orientacion == Orientacion.NORESTE && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX++, avanzarY++));
+
+            avanzarX++;
+            avanzarY++;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX++, avanzarY++));
         } else if (orientacion == Orientacion.ESTE && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX++, avanzarY));
+
+            avanzarX++;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX++, avanzarY));
         } else if (orientacion == Orientacion.SURESTE && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX++, avanzarY--));
+
+            avanzarX++;
+            avanzarY--;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX++, avanzarY--));
         } else if (orientacion == Orientacion.SUR && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX, avanzarY--));
+
+            avanzarY--;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX, avanzarY--));
         } else if (orientacion == Orientacion.SUROESTE && zona.pertenece(coordenada)) {
-            setCoordenada(new Coordenada(avanzarX--, avanzarY--));
+
+            avanzarX--;
+            avanzarY--;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX--, avanzarY--));
         } else if (orientacion == Orientacion.OESTE && zona.pertenece(coordenada)){
-            setCoordenada(new Coordenada(avanzarX--, avanzarY));
+
+            avanzarX--;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX--, avanzarY));
         } else {
-            setCoordenada(new Coordenada(avanzarX--, avanzarY++));
+
+            avanzarX--;
+            avanzarY++;
+            coordenada = new Coordenada(avanzarX, avanzarY);
+
+            //setCoordenada(new Coordenada(avanzarX--, avanzarY++));
         }
 
         if (!zona.pertenece(getCoordenada())) {
-            throw new IllegalArgumentException("EL ROBOT SE CHOCÓ CON LOS LIMITES DE LA ZONA!");
+            throw new RobotExcepcion("No se puede avanzar, ya que se sale de la zona.");
         }
     }
 
