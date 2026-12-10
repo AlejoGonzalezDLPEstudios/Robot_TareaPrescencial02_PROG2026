@@ -4,23 +4,29 @@ import java.util.Objects;
 
 public class Robot {
 
-    private Orientacion orientacion;
+    private Orientacion orientacion = Orientacion.NORTE;
     private Coordenada coordenada;
-    private Zona zona;
+    private Zona zona;// = new Zona();
 
 
 
     //    ============== CONSTRUCTORES ==============
 
+
+
+
     public Robot() {
             setOrientacion(Orientacion.NORTE);
-            setCoordenada(zona.getCentro());
-            setZona(zona);
+            setZona(new Zona());
+            setCoordenada(this.zona.getCentro());
     }
 
     public Robot(Zona zona) {
         this();
         setZona(zona);
+        setCoordenada(zona.getCentro()); // <--En este constructor volvemos a setear las coordenadas ya que, como se cambio la zona, si lo dejamos como estaba
+                                        // seguiria marcando el centro de la zona como el centro de la zona por defecto, cosa que ya no es el caso asi que lo
+                                        // re-asignamos como se ve aqui en el constructor ahora mismo!
     }
 
     public Robot(Zona zona, Orientacion orientacion) {
@@ -34,6 +40,8 @@ public class Robot {
     }
 
     public Robot(Robot robot) {
+        Objects.requireNonNull(robot, "El robot no puede ser nulo.");
+
         zona = robot.zona;
         orientacion = robot.orientacion;
         coordenada = robot.coordenada;
@@ -46,7 +54,7 @@ public class Robot {
     }
 
     private void setOrientacion(Orientacion orientacion) {
-        Objects.requireNonNull(orientacion, "ERROR: NO PUEDES TENER UNA ORIENTACION NULA!");
+        Objects.requireNonNull(orientacion, "La orientación no puede ser nula.");
         this.orientacion = orientacion;
 
     }
@@ -56,7 +64,12 @@ public class Robot {
     }
 
     private void setCoordenada(Coordenada coordenada) {
-        Objects.requireNonNull(coordenada, "ERROR: NO PUEDES TENER UNA COORDENADA NULA!");
+        Objects.requireNonNull(coordenada, "La coordenada no puede ser nula.");
+
+        if (!zona.pertenece(coordenada)) {
+            throw new IllegalArgumentException("La coordenada no pertenece a la zona.");
+        }
+
         this.coordenada = coordenada;
     }
 
@@ -65,7 +78,7 @@ public class Robot {
     }
 
     private void setZona(Zona zona) {
-       Objects.requireNonNull(zona, "ERROR: NO PUEDES TENER UNA ZONA NULA!");
+       Objects.requireNonNull(zona, "La zona no puede ser nula.");
         this.zona = zona;
     }
 
@@ -77,19 +90,19 @@ public class Robot {
         int avanzarX = getCoordenada().x();
         int avanzarY = getCoordenada().y();
 
-        if (orientacion == Orientacion.NORTE) {
+        if (orientacion == Orientacion.NORTE && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX, avanzarY++));
-        } else if (orientacion == Orientacion.NORESTE) {
+        } else if (orientacion == Orientacion.NORESTE && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX++, avanzarY++));
-        } else if (orientacion == Orientacion.ESTE) {
+        } else if (orientacion == Orientacion.ESTE && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX++, avanzarY));
-        } else if (orientacion == Orientacion.SURESTE) {
+        } else if (orientacion == Orientacion.SURESTE && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX++, avanzarY--));
-        } else if (orientacion == Orientacion.SUR) {
+        } else if (orientacion == Orientacion.SUR && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX, avanzarY--));
-        } else if (orientacion == Orientacion.SUROESTE) {
+        } else if (orientacion == Orientacion.SUROESTE && zona.pertenece(coordenada)) {
             setCoordenada(new Coordenada(avanzarX--, avanzarY--));
-        } else if (orientacion == Orientacion.OESTE){
+        } else if (orientacion == Orientacion.OESTE && zona.pertenece(coordenada)){
             setCoordenada(new Coordenada(avanzarX--, avanzarY));
         } else {
             setCoordenada(new Coordenada(avanzarX--, avanzarY++));
@@ -102,7 +115,7 @@ public class Robot {
 
 
     public void girarALaDerecha() {
-        Objects.requireNonNull(orientacion, "ERROR: NO PUEDES TENER UNA ORIENTACION NULA!");
+        Objects.requireNonNull(orientacion, "La orientación no puede ser nula.");
 
         switch (orientacion) {
             case NORTE -> orientacion = Orientacion.NORESTE;
@@ -117,7 +130,7 @@ public class Robot {
     }
 
     public void girarALaIzquierda() {
-        Objects.requireNonNull(orientacion, "ERROR: NO PUEDES TENER UNA ORIENTACION NULA!");
+        Objects.requireNonNull(orientacion, "La orientación no puede ser nula.");
 
         switch (orientacion) {
             case NORTE -> orientacion = Orientacion.NOROESTE;
